@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hasil Rapor Online Kelas VI-A</title>
+<style>
+body {font-family: Arial, sans-serif; background: linear-gradient(135deg,#800000,#0b3c8a); margin:0; padding:0; color:#fff;}
+.container {max-width:900px; margin:40px auto; background:#ffffff; color:#000; border-radius:12px; padding:25px; box-shadow:0 10px 25px rgba(0,0,0,.3);}
+h1,h2,h3 {text-align:center; color:#800000;}
+.school {color:#0b3c8a; font-weight:bold;}
+input {width:100%; padding:12px; margin:15px 0; font-size:16px; border-radius:8px; border:1px solid #ccc;}
+button {background:#800000; color:#fff; border:none; padding:12px 20px; font-size:16px; border-radius:8px; cursor:pointer;}
+button:hover {background:#a00000;}
+table {width:100%; border-collapse:collapse; margin-top:20px;}
+th,td {border:1px solid #ccc; padding:8px; text-align:center;}
+th {background:#0b3c8a; color:#fff;}
+.footer {margin-top:30px; text-align:right; font-style:italic;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Pengumuman Hasil Rapor Online</h1>
+<h2>Kelas VI-A</h2>
+<h3 class="school">SDN 101742 Hamparan Perak</h3>
+
+
+<p style="text-align:center;">Masukkan <b>NIS</b> untuk melihat hasil rapor</p>
+<input type="number" id="nisInput" placeholder="Masukkan NIS" />
+<button onclick="cariData()">Tampilkan Hasil</button>
+
+
+<div id="hasil"></div>
+
+
+<div class="footer">
+Diketahui,<br/>
+Wali Kelas VI-A<br/><br/>
+<b>ASMI FAHMI, S.E.</b>
+</div>
+</div>
+
+
+<script>
+const data = [
+{nis:3673,nama:"AISYAH NUR ZAHFIRA",agama:94,pancasila:88,indo:89,mtk:86,ipas:87,seni:86,pjok:87,ing:84,mulok:87,jumlah:788,rata:87.6,rank:5},
+{nis:3674,nama:"ASYIFA ALYA BERUTU",agama:83,pancasila:82,indo:81,mtk:78,ipas:81,seni:82,pjok:85,ing:79,mulok:87,jumlah:738,rata:82.0,rank:23},
+{nis:3681,nama:"BALQIS AIZA UMAIRA",agama:83,pancasila:84,indo:84,mtk:80,ipas:83,seni:84,pjok:88,ing:80,mulok:88,jumlah:754,rata:83.8,rank:15},
+{nis:3685,nama:"FAHMI ALWI",agama:87,pancasila:84,indo:83,mtk:81,ipas:83,seni:85,pjok:88,ing:80,mulok:88,jumlah:759,rata:84.3,rank:12},
+{nis:3686,nama:"FATHIN AQILAH",agama:92,pancasila:87,indo:88,mtk:87,ipas:86,seni:88,pjok:88,ing:84,mulok:89,jumlah:789,rata:87.7,rank:4},
+{nis:3700,nama:"KASI IRA PUTRI",agama:87,pancasila:84,indo:84,mtk:80,ipas:84,seni:85,pjok:87,ing:81,mulok:87,jumlah:759,rata:84.3,rank:12},
+{nis:3701,nama:"KHAYLA AURYN",agama:86,pancasila:83,indo:83,mtk:83,ipas:83,seni:84,pjok:87,ing:79,mulok:86,jumlah:754,rata:83.8,rank:15},
+{nis:3703,nama:"LUTHFI ADITYA PRANATA",agama:82,pancasila:81,indo:83,mtk:79,ipas:83,seni:83,pjok:88,ing:78,mulok:86,jumlah:743,rata:82.6,rank:22},
+{nis:3704,nama:"MUHAMMAD AL DAFA",agama:85,pancasila:82,indo:83,mtk:79,ipas:83,seni:83,pjok:85,ing:78,mulok:86,jumlah:744,rata:82.7,rank:21},
+{nis:3705,nama:"MUHAMMAD ARIFIN",agama:88,pancasila:82,indo:83,mtk:79,ipas:83,seni:84,pjok:86,ing:78,mulok:86,jumlah:749,rata:83.2,rank:19},
+{nis:3707,nama:"MUHAMMAD RAFFA",agama:93,pancasila:86,indo:87,mtk:86,ipas:87,seni:87,pjok:87,ing:82,mulok:89,jumlah:784,rata:87.1,rank:6},
+{nis:3708,nama:"M. SHOHIBUL RIZKI",agama:87,pancasila:83,indo:83,mtk:83,ipas:83,seni:83,pjok:86,ing:80,mulok:86,jumlah:754,rata:83.8,rank:15},
+{nis:3709,nama:"MUZAKKI",agama:86,pancasila:85,indo:84,mtk:84,ipas:84,seni:84,pjok:86,ing:82,mulok:87,jumlah:762,rata:84.7,rank:10},
+{nis:3728,nama:"NADA FAJRIA ANGGRAINI",agama:93,pancasila:91,indo:91,mtk:87,ipas:89,seni:89,pjok:88,ing:84,mulok:89,jumlah:801,rata:89.0,rank:3},
+{nis:3729,nama:"NURHALIZA RAHMAWATI DR.",agama:86,pancasila:82,indo:83,mtk:78,ipas:83,seni:84,pjok:85,ing:78,mulok:86,jumlah:745,rata:82.8,rank:20},
+{nis:3730,nama:"NURIZA ASYIFA SALMY",agama:89,pancasila:84,indo:84,mtk:80,ipas:84,seni:85,pjok:86,ing:80,mulok:87,jumlah:759,rata:84.3,rank:12},
+{nis:3731,nama:"NURLELA MU'ARIF",agama:95,pancasila:93,indo:91,mtk:88,ipas:89,seni:89,pjok:88,ing:84,mulok:92,jumlah:809,rata:89.9,rank:1},
+{nis:3738,nama:"RAHLIA ZUKHRO",agama:85,pancasila:81,indo:81,mtk:79,ipas:81,seni:82,pjok:85,ing:78,mulok:86,jumlah:738,rata:82.0,rank:23},
+{nis:3739,nama:"RAIHAN SIDDIQ PRATAMA",agama:90,pancasila:91,indo:91,mtk:88,ipas:89,seni:88,pjok:89,ing:88,mulok:89,jumlah:803,rata:89.2,rank:2},
+{nis:3740,nama:"RAUDATUL JANNAH",agama:93,pancasila:86,indo:89,mtk:85,ipas:86,seni:87,pjok:87,ing:82,mulok:88,jumlah:783,rata:87.0,rank:7},
+{nis:3747,nama:"SANTI AULIA MAHARANI",agama:89,pancasila:85,indo:86,mtk:83,ipas:85,seni:86,pjok:87,ing:82,mulok:88,jumlah:771,rata:85.7,rank:8},
+{nis:3748,nama:"SULTHAN SHAFIQ SIREGAR",agama:86,pancasila:83,indo:84,mtk:81,ipas:84,seni:84,pjok:88,ing:84,mulok:87,jumlah:761,rata:84.6,rank:11},
+{nis:3749,nama:"SYAH MAHYUNI",agama:83,pancasila:81,indo:81,mtk:78,ipas:81,seni:82,pjok:85,ing:78,mulok:85,jumlah:734,rata:81.6,rank:25},
+{nis:3750,nama:"SYAHRUL RAMADAN",agama:83,pancasila:83,indo:84,mtk:80,ipas:83,seni:84,pjok:87,ing:80,mulok:86,jumlah:750,rata:83.3,rank:18},
+{nis:3756,nama:"ZULHAM",agama:82,pancasila:81,indo:81,mtk:76,ipas:81,seni:82,pjok:85,ing:78,mulok:85,jumlah:731,rata:81.2,rank:26},
+{nis:4000,nama:"NATASYA WIAJAYA",agama:85,pancasila:86,indo:86,mtk:81,ipas:85,seni:85,pjok:89,ing:85,mulok:86,jumlah:768,rata:85.3,rank:9}
+];
+
+
+function cariData(){
+const nis = document.getElementById('nisInput').value;
+const siswa = data.find(d => d.nis == nis);
+const hasil = document.getElementById('hasil');
+
+
+if(!siswa){ hasil.innerHTML = '<p style="color:red;">Data tidak ditemukan</p>'; return; }
+
+
+hasil.innerHTML = `
+<table>
+<tr><th>NIS</th><td>${siswa.nis}</td></tr>
+<tr><th>Nama</th><td>${siswa.nama}</td></tr>
+</table>
+<table>
+<tr><th>Agama & Budi Pekerti</th><th>Pend. Pancasila</th><th>B. Indonesia</th><th>Matematika</th><th>IPAS</th></tr>
+<tr><td>${siswa.agama}</td><td>${siswa.pancasila}</td><td>${siswa.indo}</td><td>${siswa.mtk}</td><td>${siswa.ipas}</td></tr>
+<tr><th>Seni Rupa</th><th>PJOK</th><th>B. Inggris</th><th>Mulok</th><th>Jumlah</th></tr>
+<tr><td>${siswa.seni}</td><td>${siswa.pjok}</td><td>${siswa.ing}</td><td>${siswa.mulok}</td><td>${siswa.jumlah}</td></tr>
+<tr><th>Rata-rata</th><th colspan="4">Ranking</th></tr>
+<tr><td>${siswa.rata}</td><td colspan="4">${siswa.rank}</td></tr>
+</table>`;
+}
+</script>
+</body>
+</html>
